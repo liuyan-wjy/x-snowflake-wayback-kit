@@ -1,0 +1,33 @@
+{
+  "name": "x-snowflake-wayback-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency ES module & CLI for decoding 64-bit X (Twitter) Snowflake status IDs to millisecond UTC timestamps and building merged Wayback Machine CDX queries across twitter.com, x.com, and mobile.twitter.com.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": "./src/index.mjs",
+  "bin": {
+    "x-snowflake": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/snowflake.test.mjs"
+  },
+  "keywords": [
+    "twitter",
+    "x",
+    "snowflake",
+    "wayback-machine",
+    "cdx",
+    "osint",
+    "deleted-tweets",
+    "web-archive"
+  ],
+  "homepage": "https://deletedtweetsfinder.com/deleted-tweet-viewer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liuyan-wjy/x-snowflake-wayback-kit.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
