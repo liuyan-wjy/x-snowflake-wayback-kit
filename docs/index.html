@@ -81,6 +81,7 @@
       font-weight: 600;
       margin-bottom: 0.6rem;
     }
+      #cdxLinks a, td a { overflow-wrap: anywhere; word-break: break-word; }
   </style>
 </head>
 <body>
@@ -98,9 +99,9 @@
       </div>
       <pre id="outputBox">statusId     : 1628801643850956800
 handle       : @GoogleEarth
-isoUtc       : 2023-02-23T17:00:00.130Z
-unixMs       : 1677171600130
-datacenterId : 10   workerId : 4   sequence : 0</pre>
+isoUtc       : 2023-02-23T16:59:08.222Z
+unixMs       : 1677171548222
+datacenterId : 7   workerId : 16   sequence : 0</pre>
       <div id="cdxLinks"></div>
     </section>
 
@@ -149,7 +150,7 @@ datacenterId : 10   workerId : 4   sequence : 0</pre>
       const raw = document.getElementById("tweetInput").value.trim();
       const out = document.getElementById("outputBox");
       const linksBox = document.getElementById("cdxLinks");
-      const m = raw.match(/(?:(?:twitter|x)\.com\/(?:i\/web\/status\/|([A-Za-z0-9_]{1,15})\/status(?:es)?\/))?(\d{5,22})/i);
+      const m = raw.match(/(?:(?:twitter|x)\.com\/(?:i\/web\/status\/|([A-Za-z0-9_]{1,15})\/status(?:es)?\/))?(\d{1,22})/i);
       if (!m) {
         out.textContent = "Could not extract a numeric status ID from input.";
         linksBox.innerHTML = "";
@@ -175,8 +176,9 @@ datacenterId : 10   workerId : 4   sequence : 0</pre>
       const hosts = ["twitter.com", "x.com", "mobile.twitter.com"];
       linksBox.innerHTML = "<p style='margin:0.75rem 0 0.35rem;font-size:0.88rem;'>Direct Wayback CDX JSON endpoints:</p><ul>" +
         hosts.map((h) => {
-          const u = `https://web.archive.org/cdx/search/cdx?url=${encodeURIComponent(h + "/" + handle + "/status/" + idStr)}&output=json&collapse=digest`;
-          return `<li><a href="${u}" target="_blank" rel="noopener">${h}/${handle}/status/${idStr} (CDX JSON)</a></li>`;
+          const path = handle === "*" ? "i/web/status/" + idStr : handle + "/status/" + idStr;
+          const u = `https://web.archive.org/cdx/search/cdx?url=${encodeURIComponent(h + "/" + path)}&output=json&collapse=digest`;
+          return `<li><a href="${u}" target="_blank" rel="noopener">${h}/${path} (CDX JSON)</a></li>`;
         }).join("") + "</ul>";
     }
     document.getElementById("decodeBtn").addEventListener("click", runDecode);

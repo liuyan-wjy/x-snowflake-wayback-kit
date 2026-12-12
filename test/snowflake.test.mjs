@@ -7,7 +7,7 @@ test("decodes Snowflake status URL into exact millisecond UTC timestamp", () => 
   assert.equal(res.isSnowflake, true);
   assert.equal(res.handle, "GoogleEarth");
   assert.equal(res.statusId, "1628801643850956800");
-  assert.equal(res.isoUtc, "2023-02-23T17:00:00.130Z");
+  assert.equal(res.isoUtc, "2023-02-23T16:59:08.222Z");
 });
 
 test("flags pre-November-2010 sequential IDs cleanly", () => {
@@ -23,4 +23,12 @@ test("builds 3-hostname Wayback CDX URLs for @username timeline scans", () => {
     urls.map((u) => u.host),
     ["twitter.com", "x.com", "mobile.twitter.com"]
   );
+});
+
+test("status URL without a handle uses the /i/web/status/ form, never a mid-path wildcard", () => {
+  const urls = buildWaybackCdxUrls({ statusId: "1628801643850956800" });
+  for (const u of urls) {
+    assert.ok(!decodeURIComponent(u.cdxUrl).includes("/*/"));
+    assert.ok(decodeURIComponent(u.cdxUrl).includes(`${u.host}/i/web/status/1628801643850956800`));
+  }
 });

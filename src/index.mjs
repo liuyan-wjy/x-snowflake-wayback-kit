@@ -14,7 +14,7 @@ export function parseTweetInput(input) {
   }
 
   const urlMatch = raw.match(
-    /(?:twitter\.com|x\.com)\/(?:i\/web\/status\/|([A-Za-z0-9_]{1,15})\/status(?:es)?\/)(\d{5,22})/i
+    /(?:twitter\.com|x\.com)\/(?:i\/web\/status\/|([A-Za-z0-9_]{1,15})\/status(?:es)?\/)(\d{1,22})/i
   );
   if (urlMatch) {
     return {
@@ -23,7 +23,7 @@ export function parseTweetInput(input) {
     };
   }
 
-  const fallbackDigits = raw.match(/status(?:es)?\/(\d{5,22})/i);
+  const fallbackDigits = raw.match(/status(?:es)?\/(\d{1,22})/i);
   if (fallbackDigits) {
     return { handle: null, statusId: fallbackDigits[1] };
   }
@@ -82,9 +82,12 @@ export function buildWaybackCdxUrls({ handle, statusId, limit = 500 } = {}) {
 
   if (statusId) {
     const { statusId: id, handle: parsedHandle } = parseTweetInput(statusId);
-    const h = cleanHandle || parsedHandle || "*";
+    // CDX only supports a trailing "*" (prefix match), so a status URL without
+    // a handle falls back to the handle-less /i/web/status/<id> form.
+    const h = cleanHandle || parsedHandle || "";
+    const path = h ? `${h}/status/${id}` : `i/web/status/${id}`;
     return hosts.map((host) => {
-      const target = `${host}/${h}/status/${id}`;
+      const target = `${host}/${path}`;
       const params = new URLSearchParams({
         url: target,
         output: "json",
@@ -95,7 +98,7 @@ export function buildWaybackCdxUrls({ handle, statusId, limit = 500 } = {}) {
       return {
         host,
         cdxUrl: `https://web.archive.org/cdx/search/cdx?${params.toString()}`,
-        waybackCalendarUrl: `https://web.archive.org/web/*/${host}/${h === "*" ? "i/web" : h}/status/${id}`,
+        waybackCalendarUrl: `https://web.archive.org/web/*/${host}/${path}`,
       };
     });
   }

@@ -35,10 +35,10 @@ console.log(info);
 //   statusId: '1628801643850956800',
 //   handle: 'GoogleEarth',
 //   isSnowflake: true,
-//   unixMs: 1677171600130,
-//   isoUtc: '2023-02-23T17:00:00.130Z',
-//   datacenterId: 10,
-//   workerId: 4,
+//   unixMs: 1677171548222,
+//   isoUtc: '2023-02-23T16:59:08.222Z',
+//   datacenterId: 7,
+//   workerId: 16,
 //   sequence: 0
 // }
 
